@@ -1,10 +1,10 @@
 import { useForm } from "react-hook-form";
 import "./Buscador.css";
 
-function Buscador({ onBuscar }) {
+function Buscador({ onBuscar, busquedaInicial = "" }) {
   const { register, handleSubmit } = useForm({
-    defaultValues: {
-      busqueda: "",
+    values: {
+      busqueda: busquedaInicial,
     },
   });
 
