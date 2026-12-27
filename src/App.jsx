@@ -1,5 +1,5 @@
 import "./App.css";
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 import Cabecera from "./components/Cabecera";
 import Catalogo from "./pages/Catalogo";
 import Saga from "./pages/Saga";
@@ -7,8 +7,6 @@ import DetalleLibro from "./pages/DetalleLibro";
 import Favoritos from "./pages/Favoritos";
 
 function App() {
-  const ubicacion = useLocation();
-
   return (
     <>
       <Cabecera />
@@ -16,7 +14,7 @@ function App() {
       <Routes>
         <Route
           path="/"
-          element={<Catalogo key={ubicacion.key} />}
+          element={<Catalogo />}
         />
 
         <Route path="/saga/:sagaId" element={<Saga />} />
