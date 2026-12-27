@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import TarjetaSaga from "../components/TarjetaSaga";
 import TarjetaLibro from "../components/TarjetaLibro";
 import Buscador from "../components/Buscador";
@@ -26,7 +25,8 @@ function filtrarLibros(texto) {
 }
 
 function Catalogo() {
-  const [busqueda, setBusqueda] = useState("");
+  const [parametros, setParametros] = useSearchParams();
+  const busqueda = (parametros.get("q") || "").trim();
   const navegar = useNavigate();
 
   const hayBusqueda = busqueda !== "";
@@ -34,6 +34,8 @@ function Catalogo() {
 
   function buscar(texto) {
     const textoLimpio = texto.trim();
+
+    setParametros(textoLimpio ? { q: textoLimpio } : {});
 
     if (textoLimpio !== "") {
       const encontrados = filtrarLibros(textoLimpio);
@@ -43,14 +45,12 @@ function Catalogo() {
         return;
       }
     }
-
-    setBusqueda(textoLimpio);
   }
 
   return (
     <main className="contenido-principal">
       <div className="catalogo-encabezado">
-        <Buscador onBuscar={buscar} />
+        <Buscador onBuscar={buscar} busquedaInicial={busqueda} />
 
         {!hayBusqueda && <h1 id="titulo-sagas">Nuestras sagas</h1>}
       </div>
@@ -85,7 +85,9 @@ function Catalogo() {
                 <TarjetaSaga
                   key={saga.id}
                   nombre={saga.nombre}
-                  portada={libroPortada.portada}
+                  portada={
+                    libroPortada?.portada || "/portada-por-defecto.svg"
+                  }
                   ruta={`/saga/${saga.id}`}
                 />
               );
